@@ -4,6 +4,35 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaYoutube,
+  FaTiktok,
+} from "react-icons/fa";
+
+const socials = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/ecommercewithawais/",
+    Icon: FaInstagram,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/p/Ecommerce-With-Awais-100090006453714/",
+    Icon: FaFacebookF,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@ecommercewithawais",
+    Icon: FaTiktok,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@ecommercewithawais",
+    Icon: FaYoutube,
+  },
+];
 
 export default function Hero() {
   return (
@@ -35,29 +64,23 @@ export default function Hero() {
 
           {/* Founder Label */}
           <div className="inline-flex items-center gap-3 border border-[#F58B1F]/50 bg-[#F58B1F]/[0.07] text-[#F58B1F] rounded-full px-6 py-3 mb-9">
-
             <span className="w-2 h-2 bg-[#F58B1F] rounded-full animate-pulse" />
 
             <span className="text-sm sm:text-base font-semibold">
               Meet The Founder
             </span>
-
           </div>
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-[58px] xl:text-[65px] font-bold leading-[1.12] tracking-tight max-w-4xl">
-
             Build An E-Commerce Business That Goes Beyond Sales.
-
           </h1>
 
           {/* Description */}
           <p className="mt-7 text-gray-400 text-base sm:text-lg leading-8 max-w-4xl">
-
             From launching your first store to scaling an established
             brand, get practical guidance built around your goals,
             challenges, and next opportunities.
-
           </p>
 
           {/* CTA */}
@@ -65,15 +88,36 @@ export default function Hero() {
             href="#contact"
             className="group inline-flex items-center justify-center gap-3 mt-9 bg-[#F58B1F] text-black px-7 sm:px-8 py-4 sm:py-5 rounded-full font-bold text-sm sm:text-base hover:bg-white transition-all duration-300 hover:-translate-y-1"
           >
-
             Discuss Your Business With Awais
 
             <ArrowUpRight
               size={21}
               className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             />
-
           </a>
+
+          {/* Social Media */}
+          <div className="mt-9">
+            <p className="text-gray-500 text-[10px] font-bold tracking-[3px] mb-4">
+              FOLLOW AWAIS
+            </p>
+
+            <div className="flex items-center gap-3">
+              {socials.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit Awais on ${name}`}
+                  title={name}
+                  className="w-11 h-11 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] text-white hover:bg-[#F58B1F] hover:border-[#F58B1F] hover:text-black hover:-translate-y-1 transition-all duration-300"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
 
         </motion.div>
 
@@ -119,7 +163,6 @@ export default function Hero() {
               </p>
 
             </div>
-
           </div>
 
           {/* Decorative Orange Element */}
@@ -130,7 +173,6 @@ export default function Hero() {
         </motion.div>
 
       </div>
-
     </section>
   );
 }

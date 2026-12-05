@@ -1006,3 +1006,45 @@ svg {
     letter-spacing: -3px;
   }
 }
+
+/* FOOTER SOCIAL MEDIA */
+
+.footer-socials {
+  margin-top: 30px;
+}
+
+.footer-social-heading {
+  display: block;
+  color: #f58b1f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.footer-social-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #343434;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #151515;
+  transition: all 0.3s ease;
+}
+
+.footer-social-icon:hover {
+  background: #f58b1f;
+  border-color: #f58b1f;
+  color: #080808;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(245, 139, 31, 0.2);
+}
